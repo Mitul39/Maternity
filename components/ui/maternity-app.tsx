@@ -8,6 +8,24 @@ import { Progress } from "@/components/ui/progress"
 import { Tabs, TabsContent } from "@/components/ui/tabs"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Badge } from "@/components/ui/badge"
+import translations from "./translations";
+import { useState } from "react";
+
+export default function MaternityApp() {
+  const [language, setLanguage] = useState("en"); // Default language
+
+  return (
+    <div>
+      <button onClick={() => setLanguage("gu")}>ગુજરાતી</button>
+      <button onClick={() => setLanguage("en")}>English</button>
+
+      <h1>{translations[language].app_name}</h1>
+      <p>{translations[language].welcome_message}</p>
+      <button>{translations[language].done}</button>
+    </div>
+  );
+}
+
 
 export default function MaternityApp() {
   const [currentTab, setCurrentTab] = useState("home")
